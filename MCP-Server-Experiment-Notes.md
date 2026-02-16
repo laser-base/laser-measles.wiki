@@ -81,4 +81,6 @@ Notes:
 * `jenner-mcp` is the laser-measles JENNER. `jenner-core-mcp` is the laser-core JENNER. Naming things well is hard.
 
 
-## 
+# Prompts
+
+`❯ Using python3.11 and /var/opt/idm/venv_measles and the MCP server available to you, build up a series of progressively more interesting working laser-measles models. Do not rummage around on local disk for information outside of the pwd.`
