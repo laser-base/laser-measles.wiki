@@ -154,3 +154,6 @@ Perfect! I've successfully built 5 progressively more interesting LASER-measles 
 <img src="https://github.com/user-attachments/assets/32c20630-8704-4a95-b8bf-27ec3f615f35" alt="model_4_spatial" width="50%" />
 <br />
 <img src="https://github.com/user-attachments/assets/6b5bbe44-ff4f-4cf2-a9f5-1077231a075c" alt="model_5_interventions" width="50%" />
+
+## Observations
+- Models 1, 4 and 5 looks great. 2 and 3 seem wrong.
