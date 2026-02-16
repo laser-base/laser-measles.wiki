@@ -144,10 +144,13 @@ Perfect! I've successfully built 5 progressively more interesting LASER-measles 
 
   All models use python3.11 and the specified venv, with no local disk exploration outside the working directory!
 ```
-<img height="170" alt="model_1_simple_seir" src="https://github.com/user-attachments/assets/92b61f9d-2e16-4efe-a05f-0ed95f60dfb5" />
-<img height="170" alt="model_2_age_structure" src="https://github.com/user-attachments/assets/49369802-f970-4f3e-bfab-446902e396b1" />
-<img height="170" alt="model_3_vaccination" src="https://github.com/user-attachments/assets/2e06bf00-55c9-4ce9-9569-408e44cea778" />
-<img height="170" alt="model_4_spatial" src="https://github.com/user-attachments/assets/32c20630-8704-4a95-b8bf-27ec3f615f35" />
-<img height="170" alt="model_5_interventions" src="https://github.com/user-attachments/assets/6b5bbe44-ff4f-4cf2-a9f5-1077231a075c" />
 
-![alt](url)
+<img src="https://github.com/user-attachments/assets/92b61f9d-2e16-4efe-a05f-0ed95f60dfb5" alt="model_1_simple_seir" width="50%" />
+<br />
+<img src="https://github.com/user-attachments/assets/49369802-f970-4f3e-bfab-446902e396b1" alt="model_2_age_structure" width="50%" />
+<br />
+<img src="https://github.com/user-attachments/assets/2e06bf00-55c9-4ce9-9569-408e44cea778" alt="model_3_vaccination" width="50%" />
+<br />
+<img src="https://github.com/user-attachments/assets/32c20630-8704-4a95-b8bf-27ec3f615f35" alt="model_4_spatial" width="50%" />
+<br />
+<img src="https://github.com/user-attachments/assets/6b5bbe44-ff4f-4cf2-a9f5-1077231a075c" alt="model_5_interventions" width="50%" />
