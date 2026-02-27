@@ -18,13 +18,13 @@
 
 ## Code Artifacts
 
-The five AI-generated scripts from this experiment have been preserved in the repository under:
+The five AI-generated scripts from this experiment have been preserved in the **laser-mcp** repository under:
 
 `experiments/jenner_measles_mcp_2026_12_20/`
 
 They are pinned to commit:
 
-[`f048fe7aef5fcd4dc4cfe8d4226cd66fadfb4959`](https://github.com/InstituteforDiseaseModeling/laser-measles/commit/f048fe7aef5fcd4dc4cfe8d4226cd66fadfb4959)
+[`f048fe7aef5fcd4dc4cfe8d4226cd66fadfb4959`](https://github.com/InstituteforDiseaseModeling/laser-mcp/commit/f048fe7aef5fcd4dc4cfe8d4226cd66fadfb4959)
 
 These files represent the exact outputs produced during the MCP experiment and are retained as research artifacts. They are **not maintained production examples** and may depend on the `laser-measles` API v. 0.9.0 (as of February 2026).
 
