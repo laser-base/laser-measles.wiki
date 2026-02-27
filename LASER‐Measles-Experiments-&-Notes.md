@@ -1,1 +1,37 @@
 Welcome to the laser-measles wiki!
+
+Welcome to the LASER-Measles documentation and experiment log.
+
+This wiki collects experimental notes, AI-assisted development case studies, model investigations, and conceptual explorations related to the LASER-Measles framework.
+
+---
+
+## 🧪 AI + MCP Experiments
+
+Explorations of AI-assisted modeling using JENNER-MEASLES and MCP servers.
+
+- [MCP Server Experiment Notes](MCP-Server-Experiment-Notes)
+- [Claude Self‐Report on Using Existing Docs to Open-Loop Develop with JENNER‐MEASLES‐MCP](Claude-Self‐Report-on-Using-Existing-Docs-to-Open-Loop-Develop-with-JENNER‐MEASLES‐MCP)
+- [A Successful JENNER-Measles MCP Experiment](A-Successful-JENNER-Measles-MCP-experiment)
+
+---
+
+## 📊 Model Structure & Convergence
+
+Analyses of how the three base model types relate and behave.
+
+- [Using AI to Show Where laser‐measles 3 Base Models Converge](Using-AI-to-Show-Where-laser‐measles-3-Base-Models-Converge)
+
+---
+
+## 🔬 Scope of This Wiki
+
+This wiki is intentionally experimental. It contains:
+
+- Research artifacts
+- AI-assisted workflows
+- Model validation experiments
+- Development notes
+- Exploratory scientific investigations
+
+It is not intended to replace the official documentation, but to complement it.
