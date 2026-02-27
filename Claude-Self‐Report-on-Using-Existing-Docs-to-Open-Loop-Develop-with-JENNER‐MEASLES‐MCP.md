@@ -1,3 +1,7 @@
+## These are now fixed
+
+This was the first set of bug we collected from Claude after Claude tried to use the JENNER-Measles MCP (and JENNER MCP) to build laser-measles models by trial and error.
+
 ```
 ❯ Tell me about how hard it was to get these working, assuming for now they are correct? Which parts of the code seem like they didn't work as expected initially, and where can the documentation provide more and better examples maybe?
 
