@@ -48,26 +48,3 @@ Implements SIA campaigns and vaccination dynamics. Demonstrates discrete interve
 Performs a structured sensitivity analysis across key parameters. Produces comparative outputs suitable for scientific interpretation.
 
 ---
-
-## Reproducibility Context
-
-- Python 3.11  
-- `/var/opt/idm/venv_measles_docs` virtual environment  
-- `jenner-measles-mcp` (v0.9.2)  
-- MCP servers running locally  
-- Claude Code used as the orchestrating interface  
-
-The scripts were generated without manual inspection of the codebase (“no spelunking”), relying strictly on documented APIs and MCP-mediated interactions.
-
----
-
-## Purpose of Preservation
-
-These files are retained to:
-
-- Demonstrate MCP-mediated model construction  
-- Provide a reproducible example of AI-guided incremental modeling  
-- Serve as a historical artifact of the experiment  
-- Show how complexity evolved across checkpoints  
-
-They are intentionally stored under `experiments/` to distinguish them from maintained library examples.
