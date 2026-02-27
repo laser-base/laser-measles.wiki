@@ -1,5 +1,3 @@
-Welcome to the laser-measles wiki!
-
 Welcome to the LASER-Measles documentation and experiment log.
 
 This wiki collects experimental notes, AI-assisted development case studies, model investigations, and conceptual explorations related to the LASER-Measles framework.
