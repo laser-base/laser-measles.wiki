@@ -56,15 +56,15 @@ This reveals the Critical Community Size: only the ABM can correctly represent t
 
 ### EXP 1 — ABM: Critical Community Size
 
-Literature baseline: (This study)[https://www.jstor.org/stable/2342553] established measles CCS at ~250,000–300,000 — the population size at which measles is as likely as not to persist without re-introduction. (This study)[https://www.science.org/doi/10.1126/science.275.5296.65] confirmed this with stochastic SEIR models.
+Literature baseline: [This study](https://www.jstor.org/stable/2342553) established measles CCS at ~250,000–300,000 — the population size at which measles is as likely as not to persist without re-introduction. [This study](https://www.science.org/doi/10.1126/science.275.5296.65) confirmed this with stochastic SEIR models.
 
 Our results match: The ABM's ~50% fadeout threshold falls between N=50K and N=200K — consistent with CCS ~200K–300K given our slightly different parameter set (CBR=50/1k, R₀≈8, seasonality=0.3).
 
-One subtle nuance worth flagging: The stochastic compartmental model also fades out at N=10K (16–24%), just much less than the ABM (71–79%). This is exactly (what)[https://royalsocietypublishing.org/doi/10.1098/rspb.2001.1898] found: "the use of constant infectious and incubation periods [i.e., discrete individual agents in ABM], rather than the more convenient exponential forms [i.e., binomial-sampled compartments], produces more realistic persistence levels." The ABM's individual-level discreteness generates more stochastic extinction than the compartmental model's fractional counting — this is known theory, not a new finding, but our experiment gives it a clean quantitative face.
+One subtle nuance worth flagging: The stochastic compartmental model also fades out at N=10K (16–24%), just much less than the ABM (71–79%). This is exactly [what](https://royalsocietypublishing.org/doi/10.1098/rspb.2001.1898) found: "the use of constant infectious and incubation periods [i.e., discrete individual agents in ABM], rather than the more convenient exponential forms [i.e., binomial-sampled compartments], produces more realistic persistence levels." The ABM's individual-level discreteness generates more stochastic extinction than the compartmental model's fractional counting — this is known theory, not a new finding, but our experiment gives it a clean quantitative face.
 
 ### EXP 2 — Compartmental: Outbreak Timing / R₀ Estimation
 
-(Literature baseline)[https://royalsocietypublishing.org/doi/10.1098/rspb.2006.3754]: — "How generation intervals shape the relationship between growth rates and reproductive numbers":
+[Literature baseline](https://royalsocietypublishing.org/doi/10.1098/rspb.2006.3754): — "How generation intervals shape the relationship between growth rates and reproductive numbers":
 
 - SIR formula: R₀ = 1 + r / γ
 - SEIR formula: R₀ = (1 + r/σ)(1 + r/γ) where σ=1/incubation, γ=1/infectious
@@ -79,11 +79,12 @@ Our results are exactly consistent — in fact this is a textbook-quality valida
 
 The biweekly (SIR) model generates a fundamentally different growth rate than the SEIR model for the same epidemic — not just noisier, but structurally biased. An analyst using biweekly surveillance data with an SIR-based formula would underestimate R₀ by 63%. With SEIR formula applied to biweekly data, still 23% low. This is precisely the Wallinga & Lipsitch point: model structure determines which r→R₀ formula is valid. The compartmental model is the right tool here because it's the only one that generates an unbiased r estimate.
 
-(The literature)[https://pmc.ncbi.nlm.nih.gov/articles/PMC7997702/] also confirms SEIR peaks later than SIR: "since the latency delays the infectious period, secondary spread occurs at a later time compared with an SIR model." Confirmed by our day-86 (CMP) vs. days 70–83 (BWK).
+[The literature](https://pmc.ncbi.nlm.nih.gov/articles/PMC7997702/) also confirms SEIR peaks later than SIR: "since the latency delays the infectious period, secondary spread occurs at a later time compared with an SIR model." Confirmed by our day-86 (CMP) vs. days 70–83 (BWK).
 
 ### EXP 3 — Biweekly: Parameter Space Speed
 
-Literature baseline: The TSIR (Time-Series SIR) framework — https://esajournals.onlinelibrary.wiley.com/doi/abs/10.1890/0012-9615(2002)072%5B0169:DOMEES%5D2.0.CO;2 — uses biweekly case data explicitly because the 14-day resolution absorbs the latent period and enables efficient analysis of long time series. The speedup is theoretical first principles: 365/26 = 14× fewer ticks/year plus cheaper SEIR→SIR computation. Our measured 18× is consistent and slightly better due to Polars vectorization.
+[Literature baseline](https://esajournals.onlinelibrary.wiley.com/doi/abs/10.1890/0012-9615(2002)072%5B0169:DOMEES%5D2.0.CO;2): The TSIR (Time-Series SIR) framework uses biweekly case data explicitly because the 14-day resolution absorbs the latent period and enables efficient analysis of long time series. The speedup is theoretical first principles: 365/26 = 14× fewer ticks/year plus cheaper SEIR→SIR computation. Our measured 18× is consistent and slightly better due to Polars vectorization.
+
 ---
 
 ### Summary verdict
