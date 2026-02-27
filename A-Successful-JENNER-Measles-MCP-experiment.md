@@ -32,19 +32,19 @@ These files represent the exact outputs produced during the MCP experiment and a
 
 ### Checkpoints
 
-#### 1. `checkpoint_01_single_patch.py`
+#### 1. [`checkpoint_01_single_patch.py`](https://github.com/InstituteforDiseaseModeling/laser-mcp/blob/main/experiments/jenner_measles_mcp_2026_12_20/checkpoint_01_single_patch.py)
 Baseline single-patch SEIR model. Establishes basic transmission dynamics and visualization output.
 
-#### 2. `checkpoint_02_spatial_gravity.py`
+#### 2. [`checkpoint_02_spatial_gravity.py`](https://github.com/InstituteforDiseaseModeling/laser-mcp/blob/main/experiments/jenner_measles_mcp_2026_12_20/checkpoint_02_spatial_gravity.py)
 Introduces multi-patch spatial structure with gravity mixing. Demonstrates spatial heterogeneity and cross-node transmission.
 
-#### 3. `checkpoint_03_vital_dynamics.py`
+#### 3. [`checkpoint_03_vital_dynamics.py`](https://github.com/InstituteforDiseaseModeling/laser-mcp/blob/main/experiments/jenner_measles_mcp_2026_12_20/checkpoint_03_vital_dynamics.py)
 Adds births, aging, and maternal immunity. Explores demographic turnover and long-term endemic structure.
 
-#### 4. `checkpoint_04_sia_campaigns.py`
+#### 4. [`checkpoint_04_sia_campaigns.py`](https://github.com/InstituteforDiseaseModeling/laser-mcp/blob/main/experiments/jenner_measles_mcp_2026_12_20/checkpoint_04_sia_campaigns.py)
 Implements SIA campaigns and vaccination dynamics. Demonstrates discrete intervention effects and transient susceptibility suppression.
 
-#### 5. `checkpoint_05_sensitivity_analysis.py`
+#### 5. [`checkpoint_05_sensitivity_analysis.py`](https://github.com/InstituteforDiseaseModeling/laser-mcp/blob/main/experiments/jenner_measles_mcp_2026_12_20/checkpoint_05_sensitivity_analysis.py)
 Performs a structured sensitivity analysis across key parameters. Produces comparative outputs suitable for scientific interpretation.
 
 ---
