@@ -1,0 +1,14 @@
+## Environment
+- jenner MCP service (laser-core)
+- Jenner-measles MCP service (laser-measles)
+- Claude Code 
+
+(MCP Servers running locally out of docker)
+
+## Prompt
+
+_Using python3.11, and the /var/opt/idm/venv_measles_doc venv, and using ONLY the mcp servers to learn about laser-core and laser-measles, I want you to find the most interesting laser-measles disease model such that versions of each of the 3 base models (ABM, Compartmental, and Biweekly) mostly converge in terms of their behavior._
+
+## Results
+
+<img width="878" height="871" alt="image" src="https://github.com/user-attachments/assets/654958b5-92e8-4cd3-b136-60af1f580aea" />
