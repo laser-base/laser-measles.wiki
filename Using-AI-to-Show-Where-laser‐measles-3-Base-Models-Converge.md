@@ -16,3 +16,6 @@ _Using python3.11, and the /var/opt/idm/venv_measles_doc venv, and using ONLY th
 ## Observation
 
 Claude managed to get all 3 models to recreate the classic measles biennial epidemic phenomenon, with similar parameter inputs. This is indeed an interesting result. These is not in the docs was an example.
+
+## Code
+[Script](https://github.com/InstituteforDiseaseModeling/laser-mcp/blob/experiments/workspace/2026-02-23/three_model_convergence.py)
