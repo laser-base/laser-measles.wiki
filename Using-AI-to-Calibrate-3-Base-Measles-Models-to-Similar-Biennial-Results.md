@@ -48,7 +48,7 @@ The calibration framework here gives you a principled way to set the same epidem
 - Use **CMP** for precise outbreak timing and growth-rate estimation.
 - Use **ABM** when stochastic fadeout, critical community size, or extinction-recolonisation dynamics are the question.
 
-And the meta-takeaway: the JENNER MCP services plus Claude Code are sufficient to go from zero to three calibrated models in a single session, without ever opening a documentation PDF or reading source.
+And the meta-takeaway: the JENNER MCP services plus Claude Code are sufficient to go from zero to three calibrated models in a single session, without ever opening documentation yourself or reading source.
 
 ---
 
@@ -61,4 +61,4 @@ A few sharp edges surfaced during the session that aren't obvious from the docum
 - `StateTracker` returns a `StateArray` object that requires an explicit `np.array(..., dtype=float)` cast before arithmetic.
 - The default importation rate (~1.0/1k/yr) is high enough to suppress biennial cycling; ~0.1/1k/yr is needed.
 
-<img width="2847" height="3285" alt="biennial_writeup" src="https://github.com/user-attachments/assets/69a90a57-24e7-44fd-9e4c-1104ea5a35e6" />
+<img width="2847" alt="biennial_writeup" src="https://github.com/user-attachments/assets/69a90a57-24e7-44fd-9e4c-1104ea5a35e6" />
