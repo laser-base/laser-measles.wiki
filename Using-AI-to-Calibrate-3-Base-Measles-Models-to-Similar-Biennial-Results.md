@@ -55,12 +55,11 @@ And the meta-takeaway: the JENNER MCP services plus Claude Code are sufficient t
 
 ## Appendix: API Gotchas
 
-A few sharp edges surfaced during the session that aren't obvious from the documentation:
+A few sharp edges surfaced during the session that aren't obvious from the documentation. These are place the AI agent had to iterate a couple times to get perfect code.
 
 - `VitalDynamicsProcess` must be the *first* component in an ABM component list or numba crashes at runtime.
 - `ABMModel` accepts a raw polars DataFrame directly -- no `BaseScenario` wrapper needed.
 - `StateTracker` returns a `StateArray` object that requires an explicit `np.array(..., dtype=float)` cast before arithmetic.
 - The default importation rate (~1.0/1k/yr) is high enough to suppress biennial cycling; ~0.1/1k/yr is needed.
 
-These are now documented in memory and will inform future sessions.
 <img width="2847" alt="biennial_writeup" src="https://github.com/user-attachments/assets/a2b0b261-8088-4652-9307-4a4ef9dbfedd" />
