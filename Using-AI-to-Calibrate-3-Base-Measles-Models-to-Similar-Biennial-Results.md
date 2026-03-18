@@ -8,7 +8,6 @@ This entire session -- three calibrated biennial measles models, a comparative a
 
 No source code was read. No documentation PDFs were opened. The `jenner-measles-mcp` and `jenner-mcp` MCP services answered every API question interactively as the code was being written. The result is a principled comparison of `laser-measles`'s three model types -- **Biweekly (BWK)**, **Compartmental (CMP)**, and **Agent-Based (ABM)** -- all tuned to the same endemic regime, with their structural differences quantified.
 
-That's the lede: **two MCP services + Claude Code + one prompt** produced working, calibrated, scientifically meaningful code in a single session.
 
 ---
 
