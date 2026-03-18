@@ -61,4 +61,4 @@ A few sharp edges surfaced during the session that aren't obvious from the docum
 - `StateTracker` returns a `StateArray` object that requires an explicit `np.array(..., dtype=float)` cast before arithmetic.
 - The default importation rate (~1.0/1k/yr) is high enough to suppress biennial cycling; ~0.1/1k/yr is needed.
 
-<img width="2847" alt="biennial_writeup" src="https://github.com/user-attachments/assets/a2b0b261-8088-4652-9307-4a4ef9dbfedd" />
+<img width="2847" height="3285" alt="biennial_writeup" src="https://github.com/user-attachments/assets/69a90a57-24e7-44fd-9e4c-1104ea5a35e6" />
