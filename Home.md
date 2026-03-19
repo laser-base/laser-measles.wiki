@@ -19,12 +19,12 @@ Explorations of AI-assisted modeling using JENNER-MEASLES and MCP servers.
 Analyses of how the three base model types relate and behave.
 
 - [Using AI to Show Where laser‐measles 3 Base Models Converge](Using-AI-to-Show-Where-laser‐measles-3-Base-Models-Converge)
-- [Using AI to Show Where each of the 3 laser‐measles Shine](Using-AI-to-Show-Where-Each-laser%E2%80%90measles-Model-Shines)
+- [Using AI to Show Where each of the 3 laser‐measles Shine](Using-AI-to-Calibrate-3-Base-Measles-Models-to-Similar-Biennial-Results)
 
 ---
 
 ## Calibration
-- [Using AI to Calibrate 3 Base Models to Produce Similar and Interesting Results](TBD)
+- [Using AI to Calibrate 3 Base Models to Produce Similar and Interesting Results](Using-AI-to-Calibrate-3-Base-Measles-Models-to-Similar-Biennial-Results)
 ---
 
 ## 🔬 Scope of This Wiki
