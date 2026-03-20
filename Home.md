@@ -25,6 +25,11 @@ Analyses of how the three base model types relate and behave.
 
 ## Calibration
 - [Using AI to Calibrate 3 Base Models to Produce Similar and Interesting Results](Using-AI-to-Calibrate-3-Base-Measles-Models-to-Similar-Biennial-Results)
+
+---
+
+## Unit Testing
+- [Formalized-Testing-of-MCP-Server-Code-Generation](Formalized-Testing-of-MCP-Server-Code-Generation)
 ---
 
 ## 🔬 Scope of This Wiki
