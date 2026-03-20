@@ -1,11 +1,3 @@
-# laser-measles MCP Code Generation: Prompt Test Suite Results
-
-**Date**: 2026-03-20
-**MCP server**: `jenner-measles-mcp-prod` (laser-measles 0.9.2)
-**Method**: 20 prompts written in researcher language (no API class names), generated via `generate_code`, executed under `python3.11` with the `laser-measles` venv.
-
----
-
 ## Overview
 
 We designed a suite of 20 prompts to stress-test the MCP's ability to translate plain-language epidemiological research questions into runnable `laser-measles` code. The prompts were written deliberately without any knowledge of the API -- no class names, no module paths, no parameter names. They read the way a modeler would write a request to a colleague, not a developer querying documentation.
@@ -146,3 +138,14 @@ Several results are worth highlighting positively:
 | Medium | Document `CaseSurveillanceTracker.get_dataframe()` column schema in the API reference | p09 |
 | Medium | Add note to tutorials: use `pl.col()` expressions in `.filter()` calls, not boolean Series derived from the original frame | p02 |
 | Low | Add a note that `laser.measles` models are not designed for `multiprocessing.Pool`; recommend sequential or thread-based approaches | p20 |
+
+---
+
+## Setup
+
+**Date**: 2026-03-20
+
+**MCP server**: `jenner-measles-mcp-prod` (laser-measles 0.9.2)
+
+**Method**: 20 prompts written in researcher language (no API class names), generated via `generate_code`, executed under `python3.11` with the `laser-measles` venv.
+
