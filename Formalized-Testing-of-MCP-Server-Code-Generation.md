@@ -14,26 +14,26 @@ The suite spans a complexity gradient: early prompts (p01-p05) are single-popula
 
 | # | Prompt | Model type | Ran? | Output correct? | Notes |
 |---|--------|-----------|------|----------------|-------|
-| p01 | Simulate a measles outbreak in a single city of 100,000 over one year. Track peak infectious individuals. | ABM | PASS | PASS | Peak 51,548 on day 60 -- plausible for naive pop with measles R0 |
-| p02 | Simulate measles in a single community of 50,000 for one year using a biweekly model. Count recovered at end. | Biweekly | FAIL | n/a | Polars boolean Series mismatch in chained `.filter()` call |
-| p03 | ABM, single pop 100K, 180 days, 10 seeds. Report peak and day of peak. | ABM | PASS | PASS | Peak 51,925 on day 48 -- consistent with p01 |
-| p04 | ABM, 200K, births/deaths, 85% MCV1, 1 year. Report average and max infectious. | ABM | PASS | SUSPECT | Max 103,302 (52% of pop) simultaneous infectious seems high with 85% coverage; avg 4,392 more plausible |
-| p05 | Two connected communities (100K city, 50K town), gravity travel. Report fraction of each infected. | ABM | PASS | PASS | Near-total infection (~99.98%) expected with no vaccination and high R0 |
-| p06 | 5-patch biweekly, endemic equilibrium, vital dynamics, importation, 5 years. Per-patch mean infectious. | Biweekly | FAIL | n/a | `StateTrackerParams` does not exist in `biweekly.components` |
-| p07 | 3-patch ABM, gravity travel, seed patch 0 only, 6 months. Global peak and per-community attack rate. | ABM | PASS | PASS | Global peak 108,839; all patches ~99.96% -- expected without vaccination |
-| p08 | 5-patch biweekly, vital dynamics, importation, 4 years. Save epidemic curve PNG. | Biweekly | PASS | PASS | PNG saved successfully; ran 104 ticks as expected |
-| p09 | Compartmental, 500K, 82% MCV1, 30% case detection, 1 year. True infections, detected cases, under-reporting ratio. | Compartmental | FAIL | n/a | `CaseSurveillanceTracker.get_dataframe()` column name unknown; fallback hit a string-dtype column |
-| p10 | 8-patch ABM, MCV1 gradient 0-90%, gravity travel, endemic equilibrium, 1 year. Attack rate per patch. | ABM | PASS | WRONG | All patches reported identical 87.5% attack rate regardless of MCV1; lowest incorrectly attributed to 0% coverage patch |
-| p11 | 3-patch ABM, SIA at 3 months (80% coverage), 1 year. Report peak infectious. | ABM | PASS | INCOMPLETE | Peak 43,228 reported, but no baseline comparison -- cannot verify the SIA had any effect |
-| p12 | 10-patch biweekly (10K each), births/deaths, importation, 10 years. Count fadeouts and timing. | Biweekly | FAIL | n/a | Same `StateTrackerParams` failure as p06 |
-| p13 | ABM, 500K, 85% MCV1, 30% seasonal amplitude, 10 years. Compute biennial ratio. | ABM | PASS | SUSPECT | Annual peaks declining (764 to 122) suggest epidemic burndown, not stable endemic cycle; biennial ratio 1.416 from non-stationary series |
-| p14 | 5-patch ABM, radiation mixing model, seed patch 0, 6 months. Print mixing matrix and attack rates. | ABM | PASS | PASS | Mixing matrix printed (near-diagonal, plausible for radiation model); all patches ~99.96% |
-| p15 | Biweekly, 5x5 grid of R0 (4-20) x MCV1 (0-90%), 100K, 10 years. Print endemic burden grid. | Biweekly | PASS | PASS | R0 x MCV1 grid epidemiologically consistent; herd immunity threshold visible as contour |
-| p16 | Two-cluster synthetic scenario, biweekly, 5 years. Save spatial attack-rate heatmap PNG. | Biweekly | FAIL | n/a | Same `StateTrackerParams` failure as p06 and p12 |
-| p17 | 5-patch ABM, custom component tracking day of first infection per patch, seed patch 0, 6 months. | ABM | PASS | PASS | Wavefront: patch_0 day 4, others days 20-32; spatial progression plausible |
-| p18 | ABM, age-structured demographics, 200K, 85% MCV1, 5 years. Age pyramid tracker, report change. | ABM | PASS | INCOMPLETE | Tracker ran and produced annual snapshots; age distribution change not quantitatively printed |
-| p19 | ABM, WPP vital dynamics, 300K, 5 years. Report start/end population, verify WPP-driven change. | ABM | FAIL | n/a | `WPPVitalDynamicsProcess` exceeds `LaserFrame` capacity ~4% into run |
-| p20 | Compare all three model types in parallel (multiprocessing), 20-patch, 500K, 85% MCV1, 5 years. 3-panel PNG. | ABM + Biweekly + Compartmental | FAIL | n/a | Lambda function not picklable in `multiprocessing.Pool.starmap` |
+| 01 | Simulate a measles outbreak in a single city of 100,000 over one year. Track peak infectious individuals. | ABM | PASS | PASS | Peak 51,548 on day 60 -- plausible for naive pop with measles R0 |
+| 02 | Simulate measles in a single community of 50,000 for one year using a biweekly model. Count recovered at end. | BWK | FAIL | n/a | Polars boolean Series mismatch in chained `.filter()` call |
+| 03 | ABM, single pop 100K, 180 days, 10 seeds. Report peak and day of peak. | ABM | PASS | PASS | Peak 51,925 on day 48 -- consistent with p01 |
+| 04 | ABM, 200K, births/deaths, 85% MCV1, 1 year. Report average and max infectious. | ABM | PASS | SUSPECT | Max 103,302 (52% of pop) simultaneous infectious seems high with 85% coverage; avg 4,392 more plausible |
+| 05 | Two connected communities (100K city, 50K town), gravity travel. Report fraction of each infected. | ABM | PASS | PASS | Near-total infection (~99.98%) expected with no vaccination and high R0 |
+| 06 | 5-patch biweekly, endemic equilibrium, vital dynamics, importation, 5 years. Per-patch mean infectious. | BWK | FAIL | n/a | `StateTrackerParams` does not exist in `biweekly.components` |
+| 07 | 3-patch ABM, gravity travel, seed patch 0 only, 6 months. Global peak and per-community attack rate. | ABM | PASS | PASS | Global peak 108,839; all patches ~99.96% -- expected without vaccination |
+| 08 | 5-patch biweekly, vital dynamics, importation, 4 years. Save epidemic curve PNG. | BWK | PASS | PASS | PNG saved successfully; ran 104 ticks as expected |
+| 09 | Compartmental, 500K, 82% MCV1, 30% case detection, 1 year. True infections, detected cases, under-reporting ratio. | CMP | FAIL | n/a | `CaseSurveillanceTracker.get_dataframe()` column name unknown; fallback hit a string-dtype column |
+| 10 | 8-patch ABM, MCV1 gradient 0-90%, gravity travel, endemic equilibrium, 1 year. Attack rate per patch. | ABM | PASS | WRONG | All patches reported identical 87.5% attack rate regardless of MCV1; lowest incorrectly attributed to 0% coverage patch |
+| 11 | 3-patch ABM, SIA at 3 months (80% coverage), 1 year. Report peak infectious. | ABM | PASS | INCOMPLETE | Peak 43,228 reported, but no baseline comparison -- cannot verify the SIA had any effect |
+| 12 | 10-patch biweekly (10K each), births/deaths, importation, 10 years. Count fadeouts and timing. | BWK | FAIL | n/a | Same `StateTrackerParams` failure as p06 |
+| 13 | ABM, 500K, 85% MCV1, 30% seasonal amplitude, 10 years. Compute biennial ratio. | ABM | PASS | SUSPECT | Annual peaks declining (764 to 122) suggest epidemic burndown, not stable endemic cycle; biennial ratio 1.416 from non-stationary series |
+| 14 | 5-patch ABM, radiation mixing model, seed patch 0, 6 months. Print mixing matrix and attack rates. | ABM | PASS | PASS | Mixing matrix printed (near-diagonal, plausible for radiation model); all patches ~99.96% |
+| 15 | Biweekly, 5x5 grid of R0 (4-20) x MCV1 (0-90%), 100K, 10 years. Print endemic burden grid. | BWK | PASS | PASS | R0 x MCV1 grid epidemiologically consistent; herd immunity threshold visible as contour |
+| 16 | Two-cluster synthetic scenario, biweekly, 5 years. Save spatial attack-rate heatmap PNG. | BWK | FAIL | n/a | Same `StateTrackerParams` failure as p06 and p12 |
+| 17 | 5-patch ABM, custom component tracking day of first infection per patch, seed patch 0, 6 months. | ABM | PASS | PASS | Wavefront: patch_0 day 4, others days 20-32; spatial progression plausible |
+| 18 | ABM, age-structured demographics, 200K, 85% MCV1, 5 years. Age pyramid tracker, report change. | ABM | PASS | INCOMPLETE | Tracker ran and produced annual snapshots; age distribution change not quantitatively printed |
+| 19 | ABM, WPP vital dynamics, 300K, 5 years. Report start/end population, verify WPP-driven change. | ABM | FAIL | n/a | `WPPVitalDynamicsProcess` exceeds `LaserFrame` capacity ~4% into run |
+| 20 | Compare all three model types in parallel (multiprocessing), 20-patch, 500K, 85% MCV1, 5 years. 3-panel PNG. | ABM + BWK + CMP | FAIL | n/a | Lambda function not picklable in `multiprocessing.Pool.starmap` |
 
 ---
 
