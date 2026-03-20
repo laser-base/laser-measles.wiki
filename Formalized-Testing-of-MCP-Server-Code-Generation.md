@@ -4,6 +4,8 @@ We designed a suite of 20 prompts to stress-test the MCP's ability to translate 
 
 The suite spans a complexity gradient: early prompts (p01-p05) are single-population basics; mid-range prompts (p06-p15) introduce spatial structure, multiple model types, vital dynamics, interventions, and visualization; late prompts (p16-p20) include advanced features -- custom components, three-model comparisons, WPP demographics, and parallel execution.
 
+This is a reusable test suite.
+
 **Overall result: 13/20 pass (65%)**
 
 ---
