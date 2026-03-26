@@ -1,14 +1,17 @@
-(warning; this wiki is about all the ways this hasn't worked yet)
-
 # Biennial Endemic Cycles in Single-Node Compartmental SEIR
-## A Calibration Investigation
+
+## A (Failed) Calibration Investigation
 
 **Date**: 2026-03-25
+
 **Model**: `laser.measles.compartmental` (daily SEIR, discrete integer compartments)
+
 **Goal**: Find parameters (R0, seasonality, season_start) that produce sustained
 biennial (~730-day) endemic measles cycles in a single spatial node
-**Population**: 500K â†’ 1M
-**CBR**: 30â€“33 /1k/yr, no vaccination
+
+**Population**: 500K -> 1M
+
+**CBR**: 30-33 /1k/yr, no vaccination
 
 ---
 
@@ -17,7 +20,7 @@ biennial (~730-day) endemic measles cycles in a single spatial node
 This investigation used systematic **parameter identifiability sweeps** at each
 stage to empirically map the parameter space, detect failure modes before
 committing to expensive calibration runs, and confirm when a proposed approach
-was fundamentally incapable of reaching the target â€” rather than just poorly
+was fundamentally incapable of reaching the target -- rather than just poorly
 tuned.
 
 **Finding**: Biennial endemic cycles cannot be achieved in the discrete
@@ -30,7 +33,7 @@ hard incompatibility between the two requirements for biennial dynamics:
    cycles, and I = 0 is an absorbing state in the discrete model (no
    spontaneous infection generation).
 
-This is not a calibration failure â€” it is a structural property of the model.
+This is not a calibration failure -- it is a structural property of the model.
 The sweeps made this visible quickly and prevented wasted compute on a
 full-scale optimization that could not have succeeded.
 
@@ -59,7 +62,7 @@ For N = 500K, CBR = 30/1k/yr, R0 = 8:
 - Births per year: 15,000
 - S* = 62,500
 - For a 2-year recovery: S must be depleted by ~30,000 below S*, requiring
-  S to start the epidemic at ~92,500 (â‰ˆ1.48 Ã— S*)
+  S to start the epidemic at ~92,500 (~1.48 x S*)
 
 ---
 
@@ -68,20 +71,20 @@ For N = 500K, CBR = 30/1k/yr, R0 = 8:
 **Setup**: Start at S = N (fully susceptible), seed 50 infections at tick 0.
 VitalDynamics + InfectionProcess + StateTracker. No InitEquil, no importation.
 
-**Identifiability sweep**: 72 combos â€” R0 âˆˆ {6,8,10,12,14,16,18,20},
-seasonality âˆˆ {0.05â€“0.45}. N = 500K, CBR = 30, CDR = 15.
+**Identifiability sweep**: 72 combos -- R0 in {6,8,10,12,14,16,18,20},
+seasonality in {0.05-0.45}. N = 500K, CBR = 30, CDR = 15.
 
 See: `biennial_single_node_sweep.png`
 
 **Result**: **0/72 combos produced any cycling**.
 
-The naive-population epidemic is catastrophic: with S â‰ˆ N and R0 = 8, the
+The naive-population epidemic is catastrophic: with S ~= N and R0 = 8, the
 effective reproduction number R_eff = 8. The epidemic sweeps through the
 population in ~90 days, depleting I to zero. With I = 0 and no importation,
 VitalDynamics replenishes S indefinitely but transmission never restarts.
 
-The sweep output confirmed this immediately â€” every cell showed `---` (< 3
-peaks detected) â€” and ruled out the naive approach without needing to run a
+The sweep output confirmed this immediately -- every cell showed `---` (< 3
+peaks detected) -- and ruled out the naive approach without needing to run a
 calibration optimizer.
 
 ![Fig: All-zeros sweep](biennial_single_node_sweep.png)
@@ -96,7 +99,7 @@ susceptibles accumulate for one year before seeding. This should produce a
 moderate first epidemic, and the I trough may remain above the integer floor.
 
 **Setup**: `InitializeEquilibriumStatesProcess` sets S = N/R0 at tick 0.
-`ImportationPressureProcess` delivers ~100 seed cases over ticks 365â€“382 only
+`ImportationPressureProcess` delivers ~100 seed cases over ticks 365-382 only
 (a narrow "one-shot" seed, not ongoing importation). `InfectionProcess` runs
 throughout with seasonality.
 
@@ -110,13 +113,13 @@ I trough min:  1  (stays above the integer floor!)
 ```
 
 The I trace shows the first epidemic fires cleanly, declines to a minimum of
-I = 1, then grows again as S rebuilds â€” exactly the endemic cycling behaviour
+I = 1, then grows again as S rebuilds -- exactly the endemic cycling behaviour
 hypothesised. This was a qualitative validation of the approach before running
 the full sweep.
 
 ![Fig: Two failure modes](fig1_failure_modes.png)
 
-**Identifiability sweep**: 72 combos â€” same grid as Approach 1, but with the
+**Identifiability sweep**: 72 combos -- same grid as Approach 1, but with the
 corrected initialization. Peak detection threshold lowered to I > 5 (the
 endemic epidemics are much smaller than the naive-population ones).
 
@@ -128,11 +131,11 @@ See: `fig2_corrected_sweep.png`
 
 | R0 | seas range | Median period | Target |
 |---|---|---|---|
-| 16â€“20, low seas | 0.05â€“0.20 | 185â€“230d | 730d |
-| 18, seas=0.30â€“0.50, start=270 | â€” | 250â€“338d | 730d |
-| All others | â€” | extinct (<3 peaks) | â€” |
+| 16-20, low seas | 0.05-0.20 | 185-230d | 730d |
+| 18, seas=0.30-0.50, start=270 | -- | 250-338d | 730d |
+| All others | -- | extinct (<3 peaks) | -- |
 
-All cycling solutions are **sub-annual (~190â€“230 days)** â€” roughly
+All cycling solutions are **sub-annual (~190-230 days)** -- roughly
 semi-annual, not biennial. This is the **natural oscillation frequency** of the
 SEIR system near its endemic fixed point, not the biennial resonance driven by
 large susceptible depletion.
@@ -148,8 +151,8 @@ space.
 
 The sweep revealed a structural incompatibility, not a parameter tuning problem.
 
-The biennial cycle mechanism requires S to accumulate to ~1.5â€“2Ã— S* between
-epidemics â€” which means each epidemic must be large enough to drive S back
+The biennial cycle mechanism requires S to accumulate to ~1.5-2x S* between
+epidemics -- which means each epidemic must be large enough to drive S back
 down to or below S*. But large epidemics are exactly what drive I toward zero
 in the discrete model.
 
@@ -158,15 +161,15 @@ in the discrete model.
 **Left panel**: As the epidemic trigger level (S_start / S*) increases,
 the estimated trough I falls. For R0 = 8, N = 500K, CBR = 30:
 
-- Near-equilibrium (S_start â‰ˆ S*): trough I â‰ˆ I* â‰ˆ 300, but recovery
-  time is only ~0 days â€” no meaningful inter-epidemic gap.
-- Biennial zone (S_start â‰ˆ 1.5Ã— S*): recovery time â‰ˆ 730 days, but trough
+- Near-equilibrium (S_start ~= S*): trough I ~= I* ~= 300, but recovery
+  time is only ~0 days -- no meaningful inter-epidemic gap.
+- Biennial zone (S_start ~= 1.5x S*): recovery time ~= 730 days, but trough
   I approaches the integer floor.
-- Extinction zone (S_start â‰¥ 1.6Ã— S*): trough I < 1 â†’ epidemic burnout.
+- Extinction zone (S_start >= 1.6x S*): trough I < 1 -> epidemic burnout.
 
 **Right panel**: The recovery time reaches 730 days only when S_start/S*
-is in a regime where the estimated trough I is â‰¤ 1. **The biennial timing
-window and the integer-floor extinction window overlap completely** â€” there is
+is in a regime where the estimated trough I is <= 1. **The biennial timing
+window and the integer-floor extinction window overlap completely** -- there is
 no gap between them in the discrete model.
 
 This is an intrinsic property of the discrete compartmental implementation at
@@ -177,16 +180,16 @@ parameter tuning alone.
 
 ## Approach 3: N = 1M + Season Phase Calibration
 
-**Rationale**: Doubling N doubles the absolute trough I (I* â‰ˆ 300 â†’ â‰ˆ 660),
+**Rationale**: Doubling N doubles the absolute trough I (I* ~= 300 -> ~= 660),
 which may open a viable region between the biennial timing window and the
 integer floor. Adding `season_start` as a calibration parameter addresses the
 phase alignment requirement for 2:1 resonance.
 
 **Setup**: N = 1,000,000, CBR = 33, CDR = 15. Same InitEquil + delayed seed.
-Three parameters calibrated: R0 âˆˆ [12, 18], seasonality âˆˆ [0.05, 0.50],
-season_start âˆˆ {0, 90, 180, 270} days.
+Three parameters calibrated: R0 in [12, 18], seasonality in [0.05, 0.50],
+season_start in {0, 90, 180, 270} days.
 
-**Identifiability sweep**: 80 combos (4 Ã— 5 Ã— 4 grid).
+**Identifiability sweep**: 80 combos (4 x 5 x 4 grid).
 
 ![Fig: N=1M landscape](fig5_1M_landscape.png)
 
@@ -194,15 +197,15 @@ season_start âˆˆ {0, 90, 180, 270} days.
 
 | season_start | Max period | At |
 |---|---|---|
-| 0Â° | ~217d | R0=18, seas=0.20 |
-| 90Â° | ~257d | R0=18, seas=0.25 |
-| 180Â° | ~250d | R0=18, seas=0.20 |
-| **270Â°** | **~338d** | **R0=18, seas=0.30** |
+| 0 deg | ~217d | R0=18, seas=0.20 |
+| 90 deg | ~257d | R0=18, seas=0.25 |
+| 180 deg | ~250d | R0=18, seas=0.20 |
+| **270 deg** | **~338d** | **R0=18, seas=0.30** |
 
 `season_start = 270` (peak transmission in October) is the most favourable
-phase for extending the inter-epidemic period â€” it delays the seasonal forcing
+phase for extending the inter-epidemic period -- it delays the seasonal forcing
 peak to autumn, misaligning with the natural post-epidemic S-recovery window
-and extending the cycle. But even the best case reaches only 338 days â€” less
+and extending the cycle. But even the best case reaches only 338 days -- less
 than half the 730-day target.
 
 The 11 combos with I never hitting zero (sustained oscillation, zero extinction
@@ -210,7 +213,7 @@ fraction) are all in the sub-annual regime. The biennial gap persists at N = 1M.
 
 A 500-trial Optuna calibration was planned for this stage but was not run: the
 sweep clearly showed no biennial region in the parameter space, making the
-calibration search futile. This is the key value of the identifiability sweep â€”
+calibration search futile. This is the key value of the identifiability sweep --
 it prevented a ~25-minute compute run that could not have found what we were
 looking for.
 
@@ -226,8 +229,8 @@ important:
 
 | Stage | Sweep finding | Calibration consequence |
 |---|---|---|
-| Approach 1 (naive) | 0/72 combos cycled | Ruled out naive initialization entirely â€” no calibration possible |
-| Approach 2 (InitEquil) | Cycling exists, but only sub-annual | Showed the objective function has no local minima near 730d â€” calibration would have diverged to the sub-annual region |
+| Approach 1 (naive) | 0/72 combos cycled | Ruled out naive initialization entirely -- no calibration possible |
+| Approach 2 (InitEquil) | Cycling exists, but only sub-annual | Showed the objective function has no local minima near 730d -- calibration would have diverged to the sub-annual region |
 | Approach 3 (N=1M) | max period = 338d across all parameter combos | Confirmed no biennial regime exists; saved a 500-trial Optuna run |
 
 ### Identifiability prevents wasted optimization
@@ -257,7 +260,7 @@ where:
   no-cycle penalty: 9.0 if < 3 peaks detected
 ```
 
-The `zero_penalty` term (weighted 2Ã—) is diagnostic as well as objective: a
+The `zero_penalty` term (weighted 2x) is diagnostic as well as objective: a
 high zero_penalty in sweep results is a direct signal that the integer-floor
 absorption problem is dominating, independent of how well the period is tuned.
 This term revealed the extinction structure clearly in the sweep heatmaps.
@@ -270,10 +273,10 @@ The discrete compartmental model in `laser.measles.compartmental` cannot sustain
 biennial endemic cycles without a background importation term, regardless of:
 
 - Population size (tested N = 500K and N = 1M)
-- Birth rate (CBR = 30â€“33)
-- R0 in the empirical measles range (6â€“20)
-- Seasonality amplitude (0.05â€“0.55)
-- Season phase (0â€“270 degrees)
+- Birth rate (CBR = 30-33)
+- R0 in the empirical measles range (6-20)
+- Seasonality amplitude (0.05-0.55)
+- Season phase (0-270 degrees)
 - Initialization strategy (naive vs. InitEquil + delayed seed)
 
 The constraint is structural: the discrete integer compartments make I = 0 an
@@ -282,13 +285,13 @@ or near 0 in the inter-epidemic trough.
 
 ### Recommended next step
 
-Add a **minimum background importation rate** (0.01â€“0.05 cases/1k/yr, applied
+Add a **minimum background importation rate** (0.01-0.05 cases/1k/yr, applied
 to the single node only). This is:
 
 1. **Epidemiologically defensible**: no real-world measles endemic country has
    truly zero importation.
 2. **Numerically minimal**: at 0.01/1k/yr in a 500K city, importation
-   contributes ~0.014 cases/day â€” negligible compared to epidemic FOI, and far
+   contributes ~0.014 cases/day -- negligible compared to epidemic FOI, and far
    below what could drive wavefront timing in a spatial model.
 3. **Demonstrated to work**: the earlier biennial wavefront biweekly
    calibration (`calib_bwk.db`, best score = 1.55) used ImportationPressure
@@ -308,7 +311,7 @@ find a genuine biennial region, after which Optuna calibration of
 | `biennial_single_node_sweep.png` | Result: all extinct |
 | `biennial_1M_sweep.py` | Approach 3: N=1M grid sweep with season_start |
 | `biennial_1M_sweep.png` | N=1M heatmaps (4 season_start panels) |
-| `biennial_1M_calib.py` | Optuna calibration script (not run â€” sweep showed no biennial region) |
+| `biennial_1M_calib.py` | Optuna calibration script (not run -- sweep showed no biennial region) |
 | `investigation_plots.py` | Generates all figures for this document |
 | `fig1_failure_modes.png` | I(t) and S(t) traces for both approaches |
 | `fig2_corrected_sweep.png` | Cycling landscape: period heatmap + I=0 fraction |
@@ -318,4 +321,4 @@ find a genuine biennial region, after which Optuna calibration of
 | `identifiability_1d.png` | 1D profile sweeps for biweekly best-fit |
 | `identifiability_2d.png` | 2D degeneracy maps for biweekly best-fit |
 | `calib_bwk.db` | Biweekly calibration study (reference: biennials DO work here) |
-| `calib_cmp.db` | Compartmental wavefront calibration (single-wave, no vital dynamics) |
+| `calib_cmp.db` | Compartmental wavefront calibration (single-wave, no vital dynamics) |(warning; this wiki is about all the ways this hasn't worked yet)
