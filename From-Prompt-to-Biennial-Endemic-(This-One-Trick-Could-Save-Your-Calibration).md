@@ -123,4 +123,4 @@ The "use parameter identifiability first" was a key part of this whole experimen
 
 
 ## Code (Coming Soon)
-Here: [`biennial_metro.py`](biennial_metro.py) -- Story plot: [`biennial_story.py`](biennial_story.py)
+Here: [`biennial_metro.py`](biennial_metro.py)
