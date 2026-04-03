@@ -109,4 +109,18 @@ The FFT of the annual-peak series places the dominant spectral peak at **2.08 ye
 | Infectious period | 8 days |
 | Latent period | 6 days |
 
-Code: [`biennial_metro.py`](biennial_metro.py) -- Story plot: [`biennial_story.py`](biennial_story.py)
+## Prompt & Skills
+
+### Prompt (cleaned up)
+OK, big cool project. I want you to create a scenario in which a large metropolitan node (patch) exhibits the classic biennial measles endemic waves. CBR should be about 30-33. Do not make CBR massive to get this to work. Use calibration to find parameters which work. Use clever objective functions as necessary. Remember to use parameter identifiabilty sweeps against objective functions before trying calibrations that might never work. Do not rely on importation to reseed. Pick the best base model for this. You might have to work hard.
+
+### Skills
+  Using just the jenner-measles-mcp-beta server to learn about laser-measles and using just the jenner-mcp server to learn about laser-core (INCLUDING CALIBRATION WITH LASER, see Chapter 17). Use Python3.11 (global). You do not need to go inspecting the laser-measles codebase. Use the MCP services. Do not go spellunking on my disk for help.
+
+### Note
+
+The "use parameter identifiability first" was a key part of this whole experiment and arguably should be moved into the skills, but in this case it was not.
+
+
+## Code (Coming Soon)
+Here: [`biennial_metro.py`](biennial_metro.py) -- Story plot: [`biennial_story.py`](biennial_story.py)
