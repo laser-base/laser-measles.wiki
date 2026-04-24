@@ -54,7 +54,7 @@ The 9.3 pp gap between the SIA-floor (70%) and the realized cluster_B attack rat
 
 ## Figure Walk-through
 
-*(All nine panels are in `experiment_v2_summary.png`)*
+All nine panels are in the figure ![figure](./experiment_v2_summary.png).
 
 **Row 0 — Reference and Design**
 
