@@ -1,6 +1,6 @@
 # A synthetic spatial-calibration scenario for new laser-measles users
 
-*Three-cluster chain . stochastic invasion . **progressive multi-model calibration** . AI-assisted workflow*
+*Three-cluster chain, stochastic invasion, **progressive multi-model calibration**, AI-assisted workflow*
 
 ---
 
@@ -249,15 +249,7 @@ For a sophisticated audience, being explicit about residual bias matters:
 
 ## What AI tooling brought to this workflow
 
-This entire scenario -- reference generation, identifiability sweeps, four
-cascade variants, a cumulative variant, validation, figures, and this
-write-up -- was built and run interactively with a Claude Code agent
-(Anthropic) in roughly one working day. The user asked questions like *"is
-`c` identifiable here?"* and *"can we cheat by warm-starting at TRUE?"* The
-agent did the documentation lookups (`mcp__jenner-measles-mcp__search`
-against the laser-measles RAG), proposed and edited scripts, ran experiments
-in parallel on the local machine, monitored progress with 10-min stream
-updates, parsed logs, generated diagnostic figures, diagnosed bugs (the
+This entire scenario -- reference generation, identifiability sweeps, four cascade variants, a cumulative variant, validation, figures, and this write-up -- was built and run interactively with a Claude Code agent (Anthropic) in roughly one working day. The agent did the documentation lookups (JENNER-Measles-MCP), proposed and edited scripts, ran experiments in parallel on the local machine, monitored progress with 10-min stream updates, parsed logs, generated diagnostic figures, diagnosed bugs (the
 silently-dropped `mixer=` field on the ABM `InfectionParams`, a
 `prior_files` typo from a global rename), and proposed the M-vs-trials
 follow-up that produced the working calibration.
