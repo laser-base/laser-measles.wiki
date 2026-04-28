@@ -1,6 +1,6 @@
 # A synthetic spatial-calibration scenario for new laser-measles users
 
-*Three-cluster chain, stochastic invasion, **progressive multi-model calibration**, AI-assisted workflow*
+*Three-cluster chain . stochastic invasion . **progressive multi-model calibration** . AI-assisted workflow*
 
 ---
 
@@ -105,6 +105,20 @@ Two findings shape every subsequent stage:
 The biennial-calibration adage applies here: *the sweep is the science,
 calibration is the finishing touch.*
 
+![CMP identifiability sweep](cmp_identifiability_v4.png)
+
+*CMP sweep: 1D scans of beta, k, c (rows) against loss components, attack
+rates, and peak timing (columns), plus 2D log10(loss) heatmap in (beta, k)
+at fixed c. The bottom row makes c's flatness visible.*
+
+![ABM identifiability sweep -- 2D heatmaps](abm_identifiability_v4_2d.png)
+
+*ABM 2D sweep at c=c_true: log10(loss), c_inv_frac (red contour at the
+reference 0.45), mean peak_A (cyan contour at reference 97), and AR_A (red
+contour at reference 0.98). The three target ridges intersect at TRUE
+(red star) -- the loss landscape really does have a well-defined minimum
+at the right place, even if M=3 noise made it hard to find directly.*
+
 ---
 
 ## Stage 1 -- Cheap deterministic prior (CMP cold-start)
@@ -125,6 +139,14 @@ is the deterministic-vs-stochastic structural mismatch we expected.
 
 This stage costs **about 5 minutes** of compute. That cheapness is the
 whole reason it's the first stage.
+
+![CMP cold-start diagnostics](calibrate_cmp_v4_coldstart_diagnostics.png)
+
+*CMP cold-start (no TRUE warm-start). The 100-trial Optuna convergence
+panel (top-left) shows the running min plateauing around trial 31 -- our
+defined convergence point. Param-recovery bars (top-right) show the
+biased k. Bottom row: trial cloud in (beta, k) and 1D loss profiles
+showing how each parameter responds.*
 
 ---
 
@@ -150,6 +172,15 @@ TPE happily exploits favourable noise rather than searching gradient. More
 trials at insufficient M let the optimizer overfit harder, not converge
 faster. **Spend the budget on M first**, then on n_trials.
 
+![cascade comparison](v4_cascade_compare.png)
+
+*The M-vs-trials trade-off, side by side. Left: convergence curves for
+each variant (running min in solid). Middle: per-parameter recovery ratios.
+F is the only variant where all three parameters land near 1.00. Right:
+final M=20 loss vs total ABM runs spent -- A spent 50 % more compute than
+B and got 12x worse loss. F's cumulative TPE prior (108 prior trials
+inherited) lets it land below B with only 2.5x the compute.*
+
 ### Each Stage 2 step is *cumulative*
 
 This is the second methodological move that's worth emphasizing for
@@ -163,6 +194,13 @@ search history accumulates across runs:
 - Variant B (24 trials at M=20) found the basin within ~30 %.
 - Variant F (20 trials at M=60, with all 108 prior trials as TPE prior)
   reached **0.99x x 0.91x x 0.72x recovery** with `loss(M=20) = 0.568`.
+
+![cascade F diagnostics](calibrate_abm_v4_cascade_F_diagnostics.png)
+
+*Cascade F internals: 20-trial Optuna convergence (top-left), trial cloud
+in (beta, k) coloured by log-loss with the TRUE point starred (top-middle),
+c distribution among low-loss trials, per-loss-component decomposition,
+and parameter recovery -- all evaluated at M=60 per trial.*
 
 A new practitioner shouldn't re-discover the same low-loss basins from
 scratch every time they re-run an experiment. Cumulative TPE preserves
@@ -249,7 +287,13 @@ For a sophisticated audience, being explicit about residual bias matters:
 
 ## What AI tooling brought to this workflow
 
-This entire scenario -- reference generation, identifiability sweeps, four cascade variants, a cumulative variant, validation, figures, and this write-up -- was built and run interactively with a Claude Code agent (Anthropic) in roughly one working day. The agent did the documentation lookups (JENNER-Measles-MCP), proposed and edited scripts, ran experiments in parallel on the local machine, monitored progress with 10-min stream updates, parsed logs, generated diagnostic figures, diagnosed bugs (the
+This entire scenario -- reference generation, identifiability sweeps, four
+cascade variants, a cumulative variant, validation, figures, and this
+write-up -- was built and run interactively with a Claude Code agent
+(Anthropic) in roughly one working day. The
+agent did the documentation lookups (JENNER-Measles MCP Server), proposed and edited scripts, ran experiments
+in parallel on the local machine, monitored progress with 10-min stream
+updates, parsed logs, generated diagnostic figures, diagnosed bugs (the
 silently-dropped `mixer=` field on the ABM `InfectionParams`, a
 `prior_files` typo from a global rename), and proposed the M-vs-trials
 follow-up that produced the working calibration.
