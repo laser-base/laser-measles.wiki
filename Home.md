@@ -19,7 +19,7 @@ Explorations of AI-assisted modeling using JENNER-MEASLES and MCP servers.
 Analyses of how the three base model types relate and behave.
 
 - [Using AI to Show Where laser‐measles 3 Base Models Converge](Using-AI-to-Show-Where-laser‐measles-3-Base-Models-Converge)
-- [Using AI to Show Where each of the 3 laser‐measles Shine](Using-AI-to-Calibrate-3-Base-Measles-Models-to-Similar-Biennial-Results)
+- [Using AI to Show Where each of the 3 laser‐measles Shine](Using-AI-to-Show-Where-Each-laser-measles-Model-Shines)
 
 ---
 
