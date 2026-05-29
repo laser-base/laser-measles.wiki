@@ -26,7 +26,7 @@ Analyses of how the three base model types relate and behave.
 ## Calibration
 - [Using AI to Calibrate 3 Base Models to Produce Similar and Interesting Results](Using-AI-to-Calibrate-3-Base-Measles-Models-to-Similar-Biennial-Results)
 - [Synthetic Spatial Multi-Modal Calibration w/ AI: A Powerful Introduction](https://github.com/laser-base/laser-measles/wiki/Synthetic-Spatial-Multi%E2%80%90Modal-Calibration-for-Documentation)
-- [From Prompt to Biennial Endemic: The Case Against Premature Calibration](From-Prompt-to-Biennial-Endemic-%28This-One-Trick-Could-Save-Your-Calibration%29) — map the parameter space first, then let the optimizer sharpen the pencil
+- [From Prompt to Biennial Endemic: The Case Against Premature Calibration](From-Prompt-to-Biennial-Endemic-%28This-One-Trick-Could-Save-Your-Calibration%29)
 
 ---
 
